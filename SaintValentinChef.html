@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Pour toi Chef ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: linear-gradient(to bottom, #ffffff, #d7ccc8);
+      overflow-x: hidden;
+    }
+    .container {
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #6d4c41;
+    }
+    button {
+      background-color: #6d4c41;
+      color: white;
+      border: none;
+      padding: 18px 35px;
+      font-size: 20px;
+      border-radius: 40px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    button:hover {
+      background-color: #5d4037;
+    }
+    #message {
+      display: none;
+      margin-top: 40px;
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      color: #4e342e;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+    .heart, .flower {
+      position: fixed;
+      font-size: 22px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { top: -10%; opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>❤️ Chef Emmanuel ❤️</h1>
+  <p>J’ai quelque chose pour toi…</p>
+
+  <button onclick="showMessage()">Clique ici pour voir ton message 💕</button>
+
+  <div id="message">
+    <p>
+      Coucou Chef ❤️<br><br>
+      Bon, en vrai, je ne sais pas coder. Tu sais que je ne sais pas coder.
+      Je n'ai jamais fait d'informatique. Je n'ai pas fait des séries scientifiques.
+      Je suis juriste de formation, mais je me suis arrangée à te faire ce petit codage-là
+      pour te montrer à quel point je suis prête à faire des efforts pour toi.<br><br>
+
+      Merci Chef pour tout ce que tu fais pour moi.
+      Je t'aime d'un amour vraiment démesuré.
+      Je ne saurais t'expliquer à quel point je t'aime.<br><br>
+
+      Merci pour ta patience, merci pour ton écoute,
+      merci pour ta disponibilité.
+      Merci surtout pour ton amour.
+      Merci pour ta douceur.
+      Merci pour ton soutien.
+      Merci pour tout, vraiment tout ce que tu fais pour moi.<br><br>
+
+      Tu n'es pas juste mon petit ami,
+      t'es aussi mon meilleur ami
+      et je te suis infiniment reconnaissante pour tout ce que tu fais pour moi.<br><br>
+
+      Je prie Dieu qu'il nous donne vraiment une longue vie
+      et qu'il nous permette de réaliser nos projets,
+      dont celui de faire de moi ta femme.<br><br>
+
+      Et sache que je serai là pour toi à chaque fois que tu auras besoin de moi,
+      comme tu es là pour moi,
+      même quand je n'ai pas nécessairement besoin de toi.<br><br>
+
+      <strong>Je t’aime mon cœur bisous ❤️🫶🏼</strong>
+    </p>
+  </div>
+</div>
+
+<!-- Musique -->
+<iframe
+  id="music"
+  width="0"
+  height="0"
+  src=""
+  frameborder="0"
+  allow="autoplay">
+</iframe>
+
+<script>
+function showMessage() {
+  document.getElementById("message").style.display = "block";
+
+  // Musique Dadju & Tayc – I Love You
+  document.getElementById("music").src =
+    "https://www.youtube.com/embed/7H6F0JH8cGk?autoplay=1&loop=1&playlist=7H6F0JH8cGk";
+
+  setInterval(createHearts, 250);
+  setInterval(createFlowers, 700);
+}
+
+function createHearts() {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "❤️" : "🫶🏼";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+
+function createFlowers() {
+  let flower = document.createElement("div");
+  flower.className = "flower";
+  flower.innerHTML = Math.random() > 0.5 ? "🌸" : "🌹";
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.animationDuration = (Math.random() * 4 + 5) + "s";
+  document.body.appendChild(flower);
+  setTimeout(() => flower.remove(), 8000);
+}
+</script>
+
+</body>
+</html>
